@@ -41,10 +41,10 @@ flowchart LR
 |---|---|
 | `bdc/scripts/` | Pipeline and analysis scripts (Python, pandas, statsmodels, scipy, scikit-learn) |
 | `bdc/scripts/edgar/` | Per-filing EDGAR pull for the newest quarter and the hold-out lock |
-| `bdc/scripts/sep2026/` | The September 2026 confirmatory run |
+| `bdc/scripts/sep2026/` | The September 2026 confirmatory run, including the N-PORT price test (C2) |
 | `bdc/scripts/draft2/` to `draft7c/` | The scripts that write every number, table and figure of each thesis draft as LaTeX macros (`draft6/run_all_d6.sh` runs them in order) |
 | `bdc/scripts/draft7-reruns/` | Survivorship, threshold, common-shock (2020, 2022) and HonestDiD checks (`honestdid_run.R`) |
-| `bdc/audit/` | Independent re-computation of the main estimates (code audit) |
+| `bdc/audit/` | Independent re-computation of the main estimates (code audit); `c2_independent_2026-12-01/` re-does the N-PORT price test from the plan alone |
 
 ## Running
 
