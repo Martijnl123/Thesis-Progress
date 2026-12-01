@@ -1,5 +1,5 @@
 # Code audit, 16 Nov 2026. The pre-analysis plan says the funds' own label must use filings up to 30 Sep 2025 only.
-# v2_panel.py votes over all dates. This script rebuilds the vote with dates <= 30 Sep 2025 (same rules otherwise),
+# build_panel.py votes over all dates. This script rebuilds the vote with dates <= 30 Sep 2025 (same rules otherwise),
 # writes it NEXT TO the panel (v2/fund_label_pre_2026-11-16.parquet: pkey, sector_pre, agree_pre) without changing panel.parquet,
 # and compares the Step 1 estimate under both. Data to 30 Jun 2026 only.
 import os as _os
@@ -7,8 +7,8 @@ _ROOT=_os.environ.get('THESIS_DATA',_os.path.abspath(_os.path.join(_os.path.dirn
 import re, sys, warnings, numpy as np, pandas as pd, statsmodels.formula.api as smf
 warnings.filterwarnings('ignore')
 B=(_ROOT+'/bdc'); V=f'{B}/v2'; O=(_ROOT+'/bdc/audit')
-src_code=open(f'{B}/scripts/v2_panel.py').read()
-exec(src_code[src_code.index('IND=r'):src_code.index("p=pd.read_parquet")])   # IND, SECT, sector() exactly as in v2_panel.py
+src_code=open(f'{B}/scripts/02_panel/06_build_panel.py').read()
+exec(src_code[src_code.index('IND=r'):src_code.index("p=pd.read_parquet")])   # IND, SECT, sector() exactly as in build_panel.py
 base=pd.Timestamp('2025-09-30'); out=[]
 def say(s): out.append(s); print(s,flush=True)
 pan=pd.read_parquet(f'{V}/panel.parquet'); pan['cik']=pan.cik.astype('int64')

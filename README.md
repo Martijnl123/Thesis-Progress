@@ -39,16 +39,23 @@ flowchart LR
 
 | Folder | Contents |
 |---|---|
-| `bdc/scripts/` | Pipeline and analysis scripts (Python, pandas, statsmodels, scipy, scikit-learn) |
-| `bdc/scripts/edgar/` | Per-filing EDGAR pull for the newest quarter and the hold-out lock |
-| `bdc/scripts/sep2026/` | The September 2026 confirmatory run, including the N-PORT price test (C2) |
-| `bdc/scripts/draft2/` to `draft7c/` | The scripts that write every number, table and figure of each thesis draft as LaTeX macros (`draft6/run_all_d6.sh` runs them in order) |
-| `bdc/scripts/draft7-reruns/` | Survivorship, threshold, common-shock (2020, 2022) and HonestDiD checks (`honestdid_run.R`) |
-| `bdc/audit/` | Independent re-computation of the main estimates (code audit); `c2_independent_2026-12-01/` re-does the N-PORT price test from the plan alone |
+| `bdc/scripts/edgar/` | 1. Per-filing EDGAR pull for the newest quarter and the hold-out lock |
+| `bdc/scripts/02_panel/` | 2. SEC BDC data sets to the position panel |
+| `bdc/scripts/03_nport/` | 3. N-PORT price matches and the traded / private classes |
+| `bdc/scripts/04_labels/` | 4. Language-model industry labels and their validation |
+| `bdc/scripts/05_september_build/` | 5. September 2026 builds |
+| `bdc/scripts/06_registered_tests/` | 6. Registered tests, including the N-PORT price test (C2) |
+| `bdc/scripts/07_thesis_numbers/` | 7. Every number, table and figure of the thesis as LaTeX macros (`run_all.sh`) |
+| `bdc/scripts/08_post_hoc/` | 8. Later reruns and post hoc checks (survivorship, thresholds, common shock, HonestDiD) |
+| `bdc/scripts/lib/` | Shared code imported by the stages |
+| `bdc/audit/` | Independent re-computation of the main estimates; `c2_independent_2026-12-01/` re-does the N-PORT price test from the plan alone |
 
 ## Running
 
-The data are public (SEC) but not included: download the SEC BDC data sets and N-PORT data sets into `raw-sec/` and run the pipeline in the order shown above, then `bash bdc/scripts/draft6/run_all_d6.sh <out folder>` and the scripts in `draft7-reruns/`, `draft7b/` and `draft7c/`. Scripts find data relative to the repository root, or under `THESIS_DATA` if set. The full replication package with the derived data will be published after submission.
+The data are public (SEC) but not included: download the SEC BDC data sets and N-PORT data sets into `raw-sec/` and run the
+numbered folders in order, files in number order, then `bash bdc/scripts/07_thesis_numbers/run_all.sh <out folder>` and
+`08_post_hoc/`. Scripts find data relative to the repository root, or under `THESIS_DATA` if set. The full replication package
+with the derived data will be published after submission.
 
 ```
 pip install -r requirements.txt

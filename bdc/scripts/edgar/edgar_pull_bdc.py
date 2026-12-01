@@ -1,5 +1,5 @@
 """Pull BDC schedules of investments filing by filing from EDGAR (XBRL) and write them in the SEC data-set soi.tsv layout,
-so that v2_load.py, v2_clean.py and the rest of the v2 pipeline read them without changes.
+so that 01_load_sec.py, 02_clean_positions.py and the rest of the v2 pipeline read them without changes.
 
 Why: the SEC BDC data sets are published by filing month, so the file with November 2026 filings comes after the
 thesis cut-off. The pre-analysis plan (v4, 'Source of the September 2026 BDC data') therefore pulls the 30 September 2026
@@ -22,7 +22,7 @@ What it does, per BDC in --ciks:
   4. the schedule tags the loader reads are columns named by their SOI label.
 
 Output (under --out):
-  src/edgar_<period>/soi.tsv   one file for all filings (feed the src folder to v2_load.py)
+  src/edgar_<period>/soi.tsv   one file for all filings (feed the src folder to 01_load_sec.py)
   manifest_<period>.csv        one line per filing: rows written, contexts, problems
   not_found_<period>.csv       BDCs in --ciks with no matching filing
   cache/                       gzipped raw downloads (instances, label files, filing lists), reused on reruns
@@ -48,7 +48,7 @@ XLINK = '{http://www.w3.org/1999/xlink}'
 STD_NS = ('http://fasb.org/', 'http://xbrl.sec.gov/', 'http://xbrl.ifrs.org/', 'http://www.xbrl.org/')
 
 # schedule tags the loader reads -> soi.tsv column label (cost and fair value go to the us-gaap/2026 labels;
-# v2_load.py fills cost/fv from the 2025 labels when these are empty, so either works)
+# 01_load_sec.py fills cost/fv from the 2025 labels when these are empty, so either works)
 VAL = {
     'InvestmentInterestRate': 'Investment Interest Rate',
     'InvestmentBasisSpreadVariableRate': 'Investment, Basis Spread, Variable Rate',
