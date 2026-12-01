@@ -1,6 +1,6 @@
 """June 2026 test of the EDGAR pulls (pre-analysis plan v4: the pull must reproduce the June 2026 rows before it is used).
 
-BDC leg: runs the pulled soi.tsv through the unchanged v2_load.py and v2_clean.py, and compares the 30 June 2026 debt
+BDC leg: runs the pulled soi.tsv through the unchanged 01_load_sec.py and 02_clean_positions.py, and compares the 30 June 2026 debt
 positions with those in v2/debt.parquet (the SEC data-set build; identical to the June rows of positions.parquet).
 N-PORT leg: compares the pulled quarter-end aggregate with the 30 June 2026 lines of v2/nport_qe_loans.parquet.
 
@@ -54,7 +54,7 @@ def bdc_leg(pull, variant):
     if variant == 'sec':        # copy the data-set conventions first (edgar_sec_compat.py)
         cmds.append([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'edgar_sec_compat.py'), src, src + '_sec'])
         src = src + '_sec'
-    cmds += [[sys.executable, os.path.join(S, 'v2_load.py'), src, raw], [sys.executable, os.path.join(S, 'v2_clean.py'), raw, debt]]
+    cmds += [[sys.executable, os.path.join(S, '02_panel', '01_load_sec.py'), src, raw], [sys.executable, os.path.join(S, '02_panel', '02_clean_positions.py'), raw, debt]]
     for cmd in cmds:
         r = subprocess.run(cmd, capture_output=True, text=True)
         say('$', ' '.join(os.path.basename(c) if i < 2 else c for i, c in enumerate(cmd)))

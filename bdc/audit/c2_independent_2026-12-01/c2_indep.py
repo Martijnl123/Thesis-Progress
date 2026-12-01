@@ -1,5 +1,5 @@
 # Independent replication of registered C2 (PAP v5 s.5 + guard rule 27 Nov 2026), 1 Dec 2026.
-# Written from the PAP, c1x.py (C2 block), v2_nport_match_coupon_2026-11-08.py and matchlib.py only.
+# Written from the PAP, 02_c1_september.py (C2 block), 02_match_nport_coupon.py and matchlib.py only.
 # Does NOT read or import c2_sep2026_*.py or anything in v2/sep2026_c2/. Writes only into this folder.
 # Run: cd /tmp && python -I <this file>
 import os as _os
@@ -7,7 +7,7 @@ _ROOT=_os.environ.get('THESIS_DATA',_os.path.abspath(_os.path.join(_os.path.dirn
 import re, sys, os, numpy as np, pandas as pd, statsmodels.formula.api as smf
 from scipy.stats import norm
 from sklearn.feature_extraction.text import TfidfVectorizer
-sys.path.insert(0, (_ROOT+'/bdc/scripts'))
+sys.path.insert(0, (_ROOT+'/bdc/scripts/lib'))
 from matchlib import clean_text   # registered name cleaner (read-only import)
 
 BD = (_ROOT+'/bdc'); V = f'{BD}/v2'; F = f'{BD}/industry_llm/full'
@@ -42,7 +42,7 @@ def load_nport_sep():
     return n
 
 def match_date(pp, n, d):
-    """Registered match for one date (same code path as v2_nport_match_coupon_2026-11-08.py)."""
+    """Registered match for one date (same code path as 02_match_nport_coupon.py)."""
     a = pp[pp.ddate == d].copy(); b = n[n.report_date == d].copy()
     b['nm'] = b.issuer_name.fillna('').map(clean_text)
     ua = a.nm[a.nm.str.len() > 0].drop_duplicates().reset_index(drop=True)
@@ -69,7 +69,7 @@ def build_universe(p, pos, sector_col='sector'):
     x['nm'] = x.ident.map(clean_text)
     return x
 
-# ---------- C2 (follows the C2 block of c1x.py) ----------
+# ---------- C2 (follows the C2 block of 02_c1_september.py) ----------
 def fund_samples(p, pos):
     d = pd.read_csv(EF, dtype=str); A = {int(x) for x in d[d.reason.str.startswith('A')].cik} | {1803498}
     fye = pos[pos.form.str.startswith('10-K', na=False)].groupby('cik').ddate.agg(lambda s: s.dt.month.mode().iloc[0])

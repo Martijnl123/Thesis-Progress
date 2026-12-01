@@ -1,0 +1,5 @@
+# Generated outputs and archived files: left out of GitHub's language statistics
+results/** linguist-generated
+bdc/v2/** linguist-generated
+bdc/audit/**/*.tex linguist-generated
+archive/** linguist-vendored
